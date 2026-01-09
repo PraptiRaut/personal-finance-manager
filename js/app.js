@@ -7,9 +7,15 @@ const dateInput = document.getElementById("transaction-date");
 const filterType = document.getElementById("filter-type");
 const filterCategory = document.getElementById("filter-category");
 const filterMonth = document.getElementById("filter-month");
+const themeToggleBtn = document.getElementById("theme-toggle");
 
 //Load transactions on page load
 document.addEventListener("DOMContentLoaded", () => {
+    const savedTheme = localStorage.getItem("finance-theme");
+    if (savedTheme === "dark") {
+        document.body.classList.add("dark");
+        themeToggleBtn.textContent = "☀️";
+    }
     renderTransactions(getTransactions());
 });
 
@@ -74,3 +80,14 @@ function applyFilters() {
 filterType.addEventListener("change", applyFilters);
 filterCategory.addEventListener("change", applyFilters);
 filterMonth.addEventListener("change", applyFilters);
+
+themeToggleBtn.addEventListener("click", function () {
+    document.body.classList.toggle("dark");
+
+    const isDark = document.body.classList.contains("dark");
+    themeToggleBtn.textContent = isDark ? "☀️" : "🌙";
+    localStorage.setItem(
+        "finance-theme",
+        isDark ? "dark" : "light"
+    );
+});
