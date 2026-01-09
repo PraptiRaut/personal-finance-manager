@@ -4,6 +4,9 @@ const amountInput = document.getElementById("transaction-amount");
 const typeInput = document.getElementById("transaction-type");
 const categoryInput = document.getElementById("transaction-category");
 const dateInput = document.getElementById("transaction-date");
+const filterType = document.getElementById("filter-type");
+const filterCategory = document.getElementById("filter-category");
+const filterMonth = document.getElementById("filter-month");
 
 //Load transactions on page load
 document.addEventListener("DOMContentLoaded", () => {
@@ -30,6 +33,44 @@ transactionForm.addEventListener("submit", function (e) {
         date: dateInput.value
     });
 
+    filterType.value = "all";
+    filterCategory.value = "all";
+    filterMonth.value = "";
     renderTransactions(getTransactions());
-    tranactionForm.reset();
-})
+    transactionForm.reset();
+});
+
+document.getElementById("transaction-list").addEventListener("click", function (e) {
+    if (!e.target.classList.contains("transaction-delete")) return;
+    const transactionId = Number(e.target.dataset.id);
+    const confirmDelete = confirm("Are you sure you want to delete this transaction?");
+    if (confirmDelete) {
+        deleteTransaction(transactionId);
+        filterType.value = "all";
+        filterCategory.value = "all";
+        filterMonth.value = "";
+        renderTransactions(getTransactions());
+    }
+});
+
+function applyFilters() {
+    let transactions = getTransactions();
+
+    if (filterType.value !== "all") {
+        transactions = transactions.filter(tx => tx.type === filterType.value);
+    }
+
+    if (filterCategory.value !== "all") {
+        transactions = transactions.filter(tx => tx.category === filterCategory.value);
+    }
+
+    if (filterMonth.value) {
+        transactions = transactions.filter(tx => tx.date.startsWith(filterMonth.value));
+    }
+
+    renderTransactions(transactions);
+}
+
+filterType.addEventListener("change", applyFilters);
+filterCategory.addEventListener("change", applyFilters);
+filterMonth.addEventListener("change", applyFilters);
