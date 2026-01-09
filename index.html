@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Finance Manager</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header class="app-header">
+        <h1>Personal Finance Manager</h1>
+        <button id="theme-toggle" aria-label="Toggle Theme">🌙</button>
+    </header>
+
+    <main class="container">
+        <section class="finance-summary">
+            <div class="summary-card">
+                <span>Total Income</span>
+                <strong id="total-income">₹0</strong>
+            </div>
+
+            <div class="summary-card">
+                <span>Total Expense</span>
+                <strong id="total-expense">₹0</strong>
+            </div>
+
+            <div class="summary-card">
+                <span>Balance</span>
+                <strong id="balance">₹0</strong>
+            </div>
+        </section>
+
+        <section class="transaction-form-section">
+            <form id="transaction-form">
+                <input type="text" id="transaction title" placeholder="Title (e.g. Salary,Grocery)" required />
+                <input type="number" id="transaction-amount" placeholder="Amount" required />
+                <select id="transaction-type">
+                    <option value="income">Income</option>
+                    <option value="expense">Expense</option>
+                </select>
+                <select id="transaction-category">
+                    <option value="Food">Food</option>
+                    <option value="Travel">Travel</option>
+                    <option value="Rent">Rent</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Bills">Bills</option>
+                    <option value="Salary">Salary</option>
+                    <option value="Other">Other</option>
+                </select>
+                <input type="date" id="transaction-date" required>
+                <button type="submit">Add Transaction</button>
+            </form>
+        </section>
+
+        <section class="transaction-controls">
+            <select id="filter-type">
+                <option value="all">All</option>
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+            </select>
+
+            <select id="filter-category">
+                <option value="all">All</option>
+                <option value="Food">Food</option>
+                <option value="Travel">Travel</option>
+                <option value="Rent">Rent</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Bills">Bills</option>
+                <option value="Salary">Salary</option>
+                <option value="Other">Other</option>
+            </select>
+            <input type="month" id="filter-month" />
+        </section>
+
+        <section class="transaction-list-section">
+            <ul id="transaction-list">
+                <!-- Transaction will be rendered by JS -->
+            </ul>
+            <p id="empty-state">
+                No transaction yet. Add one above 👆
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <p>Manage your money wisely 💰</p>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>
