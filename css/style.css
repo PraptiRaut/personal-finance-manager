@@ -4,7 +4,9 @@
     --primary: #16a34a;
     --danger: #dc2626;
     --bg: #f9fafb;
+    --input-bg: #ffffff;
     --surface: #ffffff;
+    --input-border: #d1d5db;
     --text-primary: #111827;
     --text-secondary: #6b7280;
     --radius: 10px;
@@ -13,11 +15,15 @@
 
 /* Dark mode theme */
 body.dark {
+    --primary: #16a34ae0;
     --bg: #0f172a;
     --surface: #1e293b;
-    --text-primary: #f8fafc;
-    --text-secondary: #94a3b8;
+    --text-primary: #cfd4d8;
+    --text-secondary: #c1c5cb;
+    --input-bg: #171e29;
     --shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    --input-border: #334155;
+
 }
 
 * {
@@ -108,7 +114,9 @@ body {
 .transaction-form-section select {
     padding: 0.6rem;
     border-radius: var(--radius);
-    border: 1px solid #d1d5db;
+    background-color: var(--input-bg);
+    color: var(--text-primary);
+    border: 1px solid var(--input-border);
     font-size: 0.9rem;
 }
 
@@ -132,7 +140,9 @@ body {
     flex: 1;
     padding: 0.6rem;
     border-radius: var(--radius);
-    border: 1px solid #d1d5db;
+    background-color: var(--input-bg);
+    color: var(--text-primary);
+    border: 1px solid var(--input-border);
 }
 
 /* Transaction list */
